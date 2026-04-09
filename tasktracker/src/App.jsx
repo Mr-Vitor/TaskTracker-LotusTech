@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import Dashboard from './Pages/Dashboard'
-import ListaProjeto from './Pages/ListaProjeto';
-import Cadastro from './Pages/Cadastro';
+import Dashboard from './pages/Dashboard'
+import ListaProjeto from './pages/ListaProjeto';
+import Cadastro from './pages/Cadastro';
+import Login from './pages/Login';
+import PrivateRoute from './auth/PrivateRoute';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'; 
 import './App.css'
 
@@ -11,9 +13,10 @@ export default function App() {
         <Router>
           <Routes>
 
-            <Route path="/" element={<Dashboard />}/>
-            <Route path="/Projetos" element={<ListaProjeto/>}/>
+            <Route path="/" element={<PrivateRoute> <Dashboard /> </PrivateRoute>}/>
+            <Route path="/Projetos" element={<PrivateRoute> <ListaProjeto/> </PrivateRoute>}/>
             <Route path="/Cadastro" element={<Cadastro/>}/>
+            <Route path='/Login' element={<Login/>}/>
 
           </Routes>
         </Router>

@@ -7,8 +7,9 @@ export default function Header({active}) {
         localStorage.removeItem("refresh_token_loja");
         localStorage.removeItem("token");
         localStorage.removeItem("refresh_token");
-        navigate("/")
+        navigate("/Login")
     }
+
     return(
         <>
         <header className='header'>

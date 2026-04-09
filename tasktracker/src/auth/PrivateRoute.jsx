@@ -1,0 +1,25 @@
+import { Navigate } from "react-router-dom";
+
+export default function PrivateRoute({ children }) {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        return <Navigate to="/Login" replace />;
+    }
+
+    try {
+        const payload = JSON.parse(atob(token));
+
+        // Verifica expiração
+        if (Date.now() > payload.exp) {
+            localStorage.removeItem("token");
+            return <Navigate to="/Login" replace />;
+        }
+
+        return children;
+
+    } catch (error) {
+        return <Navigate to="/Login" replace />;
+    }
+}

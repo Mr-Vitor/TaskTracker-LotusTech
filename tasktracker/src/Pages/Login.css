@@ -1,0 +1,89 @@
+.login-div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 270px;
+    height: 800px;
+    background-color: black;
+}
+
+.form-login {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    height: 500px;
+}
+
+.formulario-login{
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    gap: 10px;
+    justify-content: center;
+}
+.form-login h1{
+    color: #a103fc;
+    font-family: 'Literata', serif;
+    font-weight: bold;
+    font-size: 41px;
+}
+
+.button-entrar {
+  padding: 10px;
+  background-color: var(--azul-principal);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  border-radius: 30px;
+  width: 150px;
+  font-size: 21px;
+}
+
+.button-entrar:hover {
+  background-color: var(--azul-escuro);
+}
+
+.input-container {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 20px; 
+}
+
+.input-field {
+    width: 100%;
+    padding: 10px 10px 10px 10px; 
+    border: 2px solid #ccc; 
+    border-radius: 8px; 
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: transparent !important;  
+    color: white; 
+}
+
+.input-label {
+    color: white; 
+    transition: all 0.3s ease;
+    pointer-events: none;  
+    padding: 0 5px; 
+    font-size: 16px; 
+}
+
+
+
+.input-field:focus + .input-label,
+.input-field:not(:placeholder-shown) + .input-label {
+    top: 0; 
+    left: 3%; 
+    font-size: 12px; 
+    color: #a103fc; 
+    transform: translateY(-50%); 
+    z-index: 1; 
+}
+
+.input-field:focus {
+    border-color: #a103fc; 
+}
