@@ -1,6 +1,6 @@
 import './Cadastro.css';
 import { useState } from "react"
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 export default function Cadastro () {
     const navigate = useNavigate();
@@ -35,7 +35,7 @@ export default function Cadastro () {
 
         if (usuarioExistente) {
             alert("Email já cadastrado");
-            navigate("/Cadastro")
+            navigate("/sign-up")
         } else {
 
             const newUser = {
@@ -70,7 +70,7 @@ export default function Cadastro () {
 
         const token = btoa(JSON.stringify({
             user_id: usuario.id,
-            exp: Date.now() + 1000 * 60 * 30
+            exp: Date.now() + 1000 * 60 * 60
         }));
 
         localStorage.setItem("token", token);
@@ -87,19 +87,18 @@ export default function Cadastro () {
                         <h1>Cadastro</h1>
                         <div className="formulario-cadastro">
                             <div className="input-container">
-                                <label htmlFor="nome" className="input-label">Nome</label>
-                                <input type="text" placeholder=" " id="nome" className="input-field" onChange={(e)=>setName(e.target.value)} value={name} required/>   
+                                <input type="text" placeholder=" " id="nome" className="input-field" onChange={(e)=>setName(e.target.value)} value={name} required/>  
+                                <label htmlFor="nome" className="input-label">Nome</label> 
                             </div>
                             <div className="input-container">
+                                <input type="email" placeholder="" id="email" className="input-field" onChange={(e)=>setEmail(e.target.value)} value={email} required/>
                                 <label htmlFor="email" className="input-label">Email</label>
-                                <input type="email" placeholder="" id="email" className="input-field" onChange={(e)=>setEmail(e.target.value)} value={email} required/>  
                             </div>
                             <div className="input-container">
-                                <label htmlFor="senha" className="input-label">Senha</label>
                                 <input id="senha" type="password" placeholder="" className="input-field" onChange={(e)=>setPassword(e.target.value)} value={password} required/>
+                                <label htmlFor="senha" className="input-label">Senha</label>
                             </div>
                             <div className="input-container">
-                                <label htmlFor="senhaC" className="input-label">Confirmar Senha</label>
                                 <input type="password" placeholder="" id="senhaC" className="input-field" onChange={(e)=>setConfirmarSenha(e.target.value)} value={confirmarsenha} required 
                                 onInput={(e) => {
                                     const senhaValue = document.getElementById("senha").value;
@@ -107,9 +106,14 @@ export default function Cadastro () {
                                     e.target.value !== senhaValue ? "As senhas não combinam" : ""
                                             );
                                         }}/>
+                                <label htmlFor="senhaC" className="input-label">Confirmar Senha</label>
                             </div>
                         </div>
                         <button className="button-entrar" type="submit" onClick={handleSubmit}>Cadastrar</button>
+                        <div className="link-login">
+                            <p>Já possui uma conta?</p>
+                            <p><Link to="/sign-in" className='link-word'>Entrar</Link></p>
+                        </div>
                     </div>
                 </div>
         </>

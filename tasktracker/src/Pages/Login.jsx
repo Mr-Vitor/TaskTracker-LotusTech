@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useState } from "react";
 import './Login.css'
 
@@ -25,7 +25,7 @@ export default function Login () {
 
         const token = btoa(JSON.stringify({
             user_id: usuario.id,
-            exp: Date.now() + 1000 * 60 * 30
+            exp: Date.now() + 1000 * 60 * 60
         }));
 
         localStorage.setItem("token", token);
@@ -41,16 +41,20 @@ export default function Login () {
                     <h1>Login</h1>
                     <div className="formulario-login">
                         <div className="input-container">
-                            <label for="email" className="input-label">Email</label>
                             <input type="email" id="email" placeholder="" className="input-field" onChange={(e) => setEmail(e.target.value)} value={email}/>
+                            <label for="email" className="input-label">Email</label>
                         </div>
                         <div className="input-container">
-                            <label for="senha" className="input-label">Senha</label>
                             <input type="password" id="senha" placeholder="" className="input-field" onChange={(e) => setPassword(e.target.value)} value={password}/> 
+                            <label for="senha" className="input-label">Senha</label>
                         </div>    
                     </div>
                     <button className="button-entrar" onClick={() => handleLogin(email, password)}>Entrar</button>
-                </form>
+                    <div className="link-cadastro">
+                        <p>Ainda não tem uma conta?</p>
+                        <p><Link to="/sign-up" className="link-word">Cadastre-se</Link></p>
+                    </div>
+                </form> 
             </div>
         </>
     )

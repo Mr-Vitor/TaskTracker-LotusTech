@@ -15,7 +15,7 @@ export default function Dashboard () {
         const token = localStorage.getItem("token");
 
         if (!token) {
-            navigate("/Login");
+            navigate("/sign-in");
             return;
         }
 
@@ -25,7 +25,8 @@ export default function Dashboard () {
             // Verifica validade do token
             if (Date.now() > payload.exp) {
                 localStorage.removeItem("token");
-                navigate("/Login");
+                alert("Sessão expirada!")
+                navigate("/sign-in");
                 return;
             }
 
@@ -34,14 +35,14 @@ export default function Dashboard () {
             const usuarioLogado = usuarios.find(u => u.id === payload.user_id);
 
             if (!usuarioLogado) {
-                navigate("/Login");
+                navigate("/sign-in");
                 return;
             }
 
             setUsuario(usuarioLogado);
 
         } catch (error) {
-            navigate("/Login");
+            navigate("/sign-in");
         }
 
     }, [navigate]);

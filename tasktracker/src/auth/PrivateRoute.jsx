@@ -5,7 +5,7 @@ export default function PrivateRoute({ children }) {
     const token = localStorage.getItem("token");
 
     if (!token) {
-        return <Navigate to="/Login" replace />;
+        return <Navigate to="/sign-in" replace />;
     }
 
     try {
@@ -14,12 +14,12 @@ export default function PrivateRoute({ children }) {
         // Verifica expiração
         if (Date.now() > payload.exp) {
             localStorage.removeItem("token");
-            return <Navigate to="/Login" replace />;
+            return <Navigate to="/sign-in" replace />;
         }
 
         return children;
 
     } catch (error) {
-        return <Navigate to="/Login" replace />;
+        return <Navigate to="/sign-in" replace />;
     }
 }

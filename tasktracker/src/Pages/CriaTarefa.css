@@ -1,0 +1,133 @@
+.adicionando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80vh;
+    width: 100%;
+    gap: 50px;
+}
+
+.form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 35%;
+}
+
+.input-container {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px 10px 10px 10px; 
+  border: 2px solid white; 
+  border-radius: 8px; 
+  font-size: 18px;
+  outline: none;
+  transition: all 0.3s ease;
+  background-color: transparent !important;   
+  color: white; 
+}
+
+.input-label {
+  position: absolute;
+  top: 50%; 
+  left: 3%; 
+  transform: translateY(-50%);
+  color: white; 
+  background-color: black;
+  transition: all 0.3s ease;
+  pointer-events: none; 
+  padding: 0 5px; 
+  font-size: 18px; 
+}
+
+.input-container #title {
+    height: 50px;
+    padding-left: 10px;
+}
+
+.input-field:focus + .input-label,
+.input-field:not(:placeholder-shown) + .input-label, #prazo-label {
+  top: 0; 
+  left: 3%; 
+  font-size: 12px; 
+  color: #a103fc; 
+  transform: translateY(-50%); 
+  z-index: 1; 
+}
+
+.input-field:focus {
+  border-color: #a103fc; 
+}
+
+.selects{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3 ease;
+}
+
+.select-label{
+    color: white;
+    transition: all 0.3 ease;
+    font-size: 18px;
+    padding-left: 5px;
+    font-weight: bold;
+    width: 80%;
+}
+
+.select-status{
+    width: 90%;
+    padding: 10px 10px 10px 10px; 
+    border: 2px solid white; 
+    border-radius: 8px; 
+    font-size: 18px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: transparent !important;   
+    color: white; 
+}
+
+.select-priority{
+    width: 90%;
+    padding: 10px 10px 10px 10px; 
+    border: 2px solid white; 
+    border-radius: 8px; 
+    font-size: 18px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: transparent !important;   
+    color: white; 
+}
+
+.select-status option {
+    background-color: black;
+    color: white;
+    border: none;
+}
+
+.select-priority option{
+    background-color: black;
+    color: white;
+    border: none;
+}
+
+.cadastro-button{
+    margin-top: 20px;
+}
+
+#prazo-input{
+    width: 45%
+}
+#prazo-label{
+    margin-bottom: -10px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+}

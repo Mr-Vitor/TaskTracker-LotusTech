@@ -1,24 +1,22 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './Header.css';
 
 export default function Header({active}) {
-    const handleLogout = () => {
-        localStorage.removeItem("token_loja");
-        localStorage.removeItem("refresh_token_loja");
+    const navigate = useNavigate();
+    function handleLogout() {
         localStorage.removeItem("token");
-        localStorage.removeItem("refresh_token");
-        navigate("/Login")
+        navigate("/sign-in");
     }
 
     return(
         <>
         <header className='header'>
-            <img src="" alt="TaskTrack_logo" className='icon-tasktrack-esquerda'/>
+            <Link to="/"><img src="" alt="TaskTrack_logo" className='icon-tasktrack-esquerda'/></Link>
             <nav>
                 <ul className='nav-list'>
                     <li><Link to="/" className={active=== "Dash"? 'nav-link active-nav-button': 'nav-link'}>Dashboard</Link></li>
-                    <li><Link to="/Projetos" className={active=== "Project"? 'nav-link active-nav-button': 'nav-link'}>Projetos</Link></li>
-                    <li><a className={active === "Sair da Conta" ? 'nav-link active-nav-button': 'nav-link'} onClick={() => { handleLogout() }}>Logout</a></li>
+                    <li><Link to="/projects" className={active=== "Project"? 'nav-link active-nav-button': 'nav-link'}>Projetos</Link></li>
+                    <li><a onClick={handleLogout} className='nav-link'>Logout</a></li>
                 </ul>
             </nav>
         </header>

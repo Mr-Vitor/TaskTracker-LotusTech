@@ -1,0 +1,176 @@
+.adicionando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80vh;
+    width: 100%;
+    gap: 50px;
+}
+
+.form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    width: 35%;
+}
+
+.input-container {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px 10px 10px 10px; 
+  border: 2px solid white; 
+  border-radius: 8px; 
+  font-size: 18px;
+  outline: none;
+  transition: all 0.3s ease;
+  background-color: transparent !important;   
+  color: white; 
+}
+
+.input-label {
+  position: absolute;
+  top: 50%; 
+  left: 3%; 
+  transform: translateY(-50%);
+  color: white; 
+  background-color: black;
+  transition: all 0.3s ease;
+  pointer-events: none; 
+  padding: 0 5px; 
+  font-size: 18px; 
+}
+
+.input-container #name, #prazo {
+    height: 50px;
+    padding-left: 10px;
+}
+
+.input-container #prazo-label {
+    color: white; 
+    background-color: black;
+    transition: all 0.3s ease;
+    pointer-events: none; 
+    padding: 0 5px; 
+    font-size: 18px; 
+    width: 50%;
+}
+
+
+.input-field:focus + .input-label,
+.input-field:not(:placeholder-shown) + .input-label, #prazo-label {
+  top: 0; 
+  left: 3%; 
+  font-size: 12px; 
+  color: #a103fc; 
+  transform: translateY(-50%); 
+  z-index: 1; 
+}
+
+.input-field:focus {
+  border-color: #a103fc; 
+}
+
+textarea {
+    resize: none;
+    overflow: hidden;
+    min-height: 80px;
+}
+
+.cadastro-button {
+  padding: 10px;
+  background-color: #a103fc;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  border-radius: 25px;
+  width: 200px;
+  height: 50px;
+  font-size: 20px;
+}
+
+.cadastro-button:hover {
+  background-color: #490e6c;
+}
+
+.switch-container{
+    display: flex;
+    justify-content: flex-start;
+    gap: 10%;
+    width: 100%;
+    padding: 10px 10px 10px 20px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: transparent !important;   
+    color: white; 
+}
+
+.switch-label {
+    font-size: 18px;
+    font-weight: bold;
+}
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #ccc;
+  border-radius: 34px;
+  transition: 0.3s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .slider {
+  background-color: #a103fc;
+}
+
+input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+input[type="date"]{
+    width: 30%;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.last-box{
+  display: flex;
+  width: 100%;
+  align-items: center;
+
+}
+#prazo {
+  width: 90%;
+}

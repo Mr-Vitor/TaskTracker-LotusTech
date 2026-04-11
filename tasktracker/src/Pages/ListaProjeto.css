@@ -1,0 +1,122 @@
+.project-page{
+    width: 100%;
+    min-height: 85vh;
+    max-height: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-grow: 1;
+}
+
+.project-title {
+    color: white;
+    font-size: 40px;
+}
+
+.add-project-button{
+    padding: 10px;
+    background-color: #a103fc !important;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 30px;
+    height: 50px;
+    width: 200px;
+    font-size: 18px;
+}
+
+.project-list {
+    width: 90%;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5%;
+}
+
+.project-card {
+    border-radius: 30px;
+    background: linear-gradient(215deg, #343434,#1c1c1c);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 30%;
+    height: 300px;
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+}
+.top-row{
+    display: flex;
+    justify-content: space-between;
+    padding-right: 10px;
+    align-items: center;
+    height: 25%;
+}
+
+.project-name{
+    color: #a103fc;
+    font-size: 35px;
+    width: 70%;
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+.shared-icon {
+    height: 35px;
+}
+
+.mid-row{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 35%;
+}
+
+.project-desc{
+    font-size: 20px;
+    color: white;
+    font-style: italic;
+}
+
+.project-deadline{
+    font-size: 20px;
+    color: gray;
+    font-style: italic;
+}
+
+.bottom-row{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 25%;
+}
+
+.project-details{
+    padding: 10px;
+    background-color: #a103fc !important;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 30px;
+    height: 40px;
+    width: 130px;
+    font-size: 18px;
+}
+
+.project-delete{
+    padding: 10px;
+    background-color: red !important;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 30px;
+    height: 40px;
+    width: 130px;
+    font-size: 18px;
+}

@@ -2,32 +2,35 @@
     background-color: black;
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    gap: 50%;
+    padding: 0 50px 0 100px;
     width: 100%;
     margin-bottom: 30px;
     height: 75px;
-    border-bottom: solid 5px #a103fc
+    border-bottom: solid 5px #a103fc;
 }
 
 nav{
     flex-grow: 0.4;
+    display: flex;
+    justify-content: flex-end;
 }
 
 .nav-list {
     display: flex;
     list-style-type: none;
-    justify-content: space-around;
+    justify-content: space-evenly;
     align-items: center;
-    gap: 5%;
+    gap: 18px;
     padding: 0 !important;
+    width: 70%;
 }
 
 .nav-list li .nav-link {
     text-decoration: none;
     color: white !important;
-    font-size: 17px;
+    font-size: 18px;
     font-weight: normal;
 }
 .nav-list li .nav-link:hover{

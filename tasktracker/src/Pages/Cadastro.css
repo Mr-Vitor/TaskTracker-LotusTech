@@ -1,18 +1,17 @@
-
-
 .cadastro-div{
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 200px;
-    height: 800px;
+    height: 100vh;
     background-color: black;
 }
 
 .form-cadastro {
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 20px;
     align-items: center;
     height: 700px;
 }
@@ -21,12 +20,11 @@
     display: flex;
     flex-direction: column;
     width: 500px;
-    justify-content: space-evenly;
+    gap: 20px;
     align-items: center;
-    border: 1px solid white;
-    padding: 50px;
+    padding: 20px;
     border-radius: 20px;
-    height: 60%;
+    height: 50%;
 }
 .form-cadastro h1{
     color: #a103fc;
@@ -35,7 +33,7 @@
     font-size: 41px;
 }
 
-.input-container input {
+.input-field {
   font-size: 15px;
   height: 35px;
   border-radius: 5px;
@@ -44,7 +42,7 @@
   color: white;
   padding: 10px;
 }
-.input-container label {
+.input-label {
     color: white;
     font-size: 18px;
     font-weight: bold;
@@ -65,11 +63,25 @@
   cursor: pointer;
   transition: background-color 0.3s;
   border-radius: 30px;
-  width: 150px;
-  font-size: 21px;
+  height: 55px;
+  font-size: 22px;
 }
 
 .button-entrar:hover {
   background-color: #490e6c;
 }
 
+.link-login{
+    display: flex;
+    gap: 10px
+}
+
+.link-login p{
+    color: white;
+    font-size: 18px;
+}
+
+.link-word{
+    text-decoration: none;
+    color: #a103fc;
+}
