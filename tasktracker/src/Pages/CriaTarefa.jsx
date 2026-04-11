@@ -45,7 +45,7 @@ export default function CriaTarefa () {
         const tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
         const newTask = {
                 id: crypto.randomUUID(),
-                project_id: projectId ? projectId : null,
+                project_id: projectId,
                 title: title,
                 description: desc,
                 status: status,
@@ -127,9 +127,8 @@ export default function CriaTarefa () {
                                 onChange={(e) => setProjectId(e.target.value)}
                                 className="select-project" required
                             >
-                                <option value={null}>---</option>
                                 {projects.length === 0 ? (
-                                    <option value={null}>Nenhum projeto encontrado</option>
+                                    <option value={""}>Nenhum projeto encontrado</option>
                                 ) : (
                                     projects.map(project => (
                                         <option key={project.id} value={project.id}>

@@ -1,0 +1,199 @@
+.info-page {
+    height: 85vh;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+.project-info-esq{
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.project-info-card{
+    border-radius: 30px;
+    background: linear-gradient(215deg, #343434,#1c1c1c);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 90%;
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+}
+
+.project-info-card .top-row{
+    display: flex;
+    flex-grow: 0.2;
+}
+
+.project-info-card .top-row .top-row-info{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.project-info-card-title{
+    color: #a103fc;
+    font-size: 50px;
+    overflow: hidden;
+}
+
+.project-info-created-at, .project-info-updated-at{
+    color: white;
+    font-size: 20px;
+}
+
+.project-info-deadline{
+    color: gray;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.project-info-card .top-row .top-row-icon{
+    height: 70px;
+    width: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.project-info-shared .shared-icon{
+    width: 100%;
+    height: 70px;
+}
+
+.project-info-card .mid-row{
+    display: flex;
+    flex-grow: 0.4;
+}
+.project-info-desc{
+    color: white;
+    font-size: 18px;
+}
+
+.project-info-card .bottom-row{
+    height: 15%;
+}
+
+.project-edit{
+    padding: 10px;
+    background-color: #a103fc !important;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 30px;
+    height: 60px;
+    width: 200px;
+    font-size: 18px;
+}
+
+.project-info-card .bottom-row .project-delete {
+    padding: 10px;
+    background-color: red !important;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 30px;
+    height: 60px;
+    width: 200px;
+    font-size: 18px;
+}
+
+.assigned-tasks-dir{
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    gap: 20px;
+    height: 100%;
+}
+
+.assigned-tasks-h1{
+    color: #a103fc;
+    font-size: 40px;
+}
+
+.assigned-tasks-list{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+    overflow-y:auto
+}
+
+.assigned-tasks-list .notfound{
+    color: white;
+    font-size: 20px;
+}
+
+.assigned-task-card{
+    border-radius: 30px;
+    background: linear-gradient(215deg, #343434,#1c1c1c);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 90%;
+    min-height: 150px;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.assigned-task-card-esq{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 70%;
+    padding-left: 20px;
+}
+
+.assigned-task-card-esq h1{
+    color: #a103fc;
+    width: 100%;
+    max-width: 512px;
+}
+
+.assigned-task-card-esq p{
+    color: lightgray;
+    font-size: 18px;
+}
+
+.assigned-task-card-deadline{
+    color: gray;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.assigned-task-card-dir{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 30%;
+}
+
+.assigned-tasks-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.assigned-tasks-list::-webkit-scrollbar-track {
+    background: #1c1c1c;
+    border-radius: 10px;
+}
+
+.assigned-tasks-list::-webkit-scrollbar-thumb {
+    background: #a103fc;
+    border-radius: 10px;
+}

@@ -16,31 +16,24 @@ export default function ListaProjeto() {
     useEffect(() => {
         
         const token = localStorage.getItem("token")
-
-        if (!token) {
-            navigate("/sign-in");
-            return;
-        }
         const payload = JSON.parse(atob(token));
-
-        try {
-            if (Date.now() > payload.exp) {
-                localStorage.removeItem("token");
-                alert("Sessão expirada!")
-                navigate("/sign-in");
-                return;
-            }
-
-        } catch (error) {
-            navigate("/sign-in");
-        }
 
         const project_list = JSON.parse(localStorage.getItem("projetos")) || [];
         const userProjectList = project_list.filter(
             p => p.user_id === payload.user_id
         );
         setProjetos(userProjectList)
-    }, [navigate]);
+    }, []);
+
+    const handleDeleteProject = (projId) => {
+    const confirmar = window.confirm("Tem certeza que deseja excluir esse projeto?");
+    if (!confirmar) return;
+
+    const project_list = JSON.parse(localStorage.getItem("projetos")) || [];
+    const updatedProjects = project_list.filter(t => t.id !== projId);
+    localStorage.setItem("projetos", JSON.stringify(updatedProjects));
+    setProjetos(prev => prev.filter(p => p.id !== projId));
+};
     
     return(
         <>
@@ -73,8 +66,8 @@ export default function ListaProjeto() {
                                 )}
                             </div>
                             <div className="bottom-row">
-                                <button className="project-details" onClick={() => navigate(`/projects/${projeto.id}`)}>Detalhes</button>
-                                <button className="project-delete">Excluir</button>
+                                <button className="project-details" onClick={() => navigate(`/projects/${projeto.id}/project-tasks`)}>Detalhes</button>
+                                <button className="project-delete" onClick={() => handleDeleteProject(projeto.id)}>Excluir</button>
                             </div>
 
                         </div>

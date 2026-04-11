@@ -2,10 +2,10 @@ import Dashboard from './pages/Dashboard'
 import ListaProjeto from './pages/ListaProjeto';
 import EditaProjeto from './pages/EditaProjeto';
 import CriaProjeto from './pages/CriaProjeto';
-import ListaTarefaProjeto from './pages/CriaProjeto';
+import ListaTarefaProjeto from './pages/ListaTarefaProjeto';
 import Cadastro from './pages/Cadastro';
 import Login from './pages/Login';
-import PrivateRoute from './auth/PrivateRoute';
+import PrivateRoute from './routes/PrivateRoute';
 import ListaTarefa from './pages/ListaTarefa';
 import EditaTarefa from './pages/EditaTarefa';
 import CriaTarefa from './pages/CriaTarefa';
@@ -28,7 +28,7 @@ export default function App() {
             <Route path='/projects/create' element={<PrivateRoute> <CriaProjeto/> </PrivateRoute>}/>
             <Route path='/projects/:id/edit' element={<PrivateRoute> <EditaProjeto/> </PrivateRoute>}/>
 
-            <Route path='/projects/:id/project-tasks' element={<PrivateRoute> <ListaTarefaProjeto/> </PrivateRoute>}></Route>
+            <Route path='/projects/:id/project-tasks' element={<PrivateRoute> <ListaTarefaProjeto/> </PrivateRoute>}/>
 
             <Route path='/tasks' element={<PrivateRoute> <ListaTarefa/> </PrivateRoute>}/>
             <Route path='/tasks/create' element={<PrivateRoute> <CriaTarefa/> </PrivateRoute>}/>
