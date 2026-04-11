@@ -14,6 +14,7 @@ export default function PrivateRoute({ children }) {
         // Verifica expiração
         if (Date.now() > payload.exp) {
             localStorage.removeItem("token");
+            alert("Sessão expirada!")
             return <Navigate to="/sign-in" replace />;
         }
 

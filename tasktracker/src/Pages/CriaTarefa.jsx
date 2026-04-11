@@ -1,18 +1,28 @@
 import Header from "../components/Header"
-import { useNavigate, useParams } from "react-router-dom";
-import { useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { useState, useRef, useEffect } from "react";
 import "./CriaTarefa.css"
 
 export default function CriaTarefa () {
     const navigate = useNavigate();
     const [title, setTitle] = useState("");
-    const { id } = useParams();
     const [desc, setDesc] = useState("");
     const [status, setStatus] = useState("pending");
     const [priority, setPriority] = useState("low");
     const [limit, setLimit] = useState("")
+    const [projects, setProjects] = useState([]);
+    const [projectId, setProjectId] = useState("");
 
     const textareaRef = useRef(null);
+
+    useEffect(() => {
+        const storedProjects = JSON.parse(localStorage.getItem("projetos")) || [];
+        setProjects(storedProjects);
+
+        if (storedProjects.length > 0) {
+            setProjectId(storedProjects[0].id);
+        }
+    }, []);
 
     function handleTextarea (e){
         setDesc(e.target.value);
@@ -35,7 +45,7 @@ export default function CriaTarefa () {
         const tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
         const newTask = {
                 id: crypto.randomUUID(),
-                project_id: id,
+                project_id: projectId ? projectId : null,
                 title: title,
                 description: desc,
                 status: status,
@@ -48,18 +58,13 @@ export default function CriaTarefa () {
 
         localStorage.setItem("tarefas", JSON.stringify(tarefas));
 
-        if (!id) {
-            alert("Projeto inválido");
-            return;
-        }else{
-            navigate(`/projects/${id}`, { replace: true})
-        }
+        navigate("/tasks")
         
     }
 
     return(
         <>
-        <Header active={"Project"}/>
+        <Header active={"Task"}/>
             <div className="adicionando">
                 <div className="form">
                     <div className="input-container">
@@ -106,13 +111,34 @@ export default function CriaTarefa () {
                             </select>
                         </div>
                     </div>
-                    <div className="input-container">
-                            <label for="prazo" id="prazo-label">Data limite:</label>
+                    <div id="bottom-container-create-task-card">
+                        <div>
+                            <label for="prazo" className="select-label">Data limite:</label>
                             <input
                                 id="prazo-input" type="date" name="prazo"
                                 placeholder="" className="input-field" value={limit}
                                 onChange={(e) => setLimit(e.target.value)}
                             />
+                        </div>
+                        <div>
+                            <label className="select-label">Projeto:</label>
+                            <select
+                                value={projectId}
+                                onChange={(e) => setProjectId(e.target.value)}
+                                className="select-project" required
+                            >
+                                <option value={null}>---</option>
+                                {projects.length === 0 ? (
+                                    <option value={null}>Nenhum projeto encontrado</option>
+                                ) : (
+                                    projects.map(project => (
+                                        <option key={project.id} value={project.id}>
+                                            {project.name}
+                                        </option>
+                                    ))
+                                )}
+                            </select>
+                        </div>    
                     </div>
                     <button 
                         className="cadastro-button"

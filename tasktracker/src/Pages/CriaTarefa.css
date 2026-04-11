@@ -123,11 +123,42 @@
 }
 
 #prazo-input{
-    width: 45%
+    width: 91%
 }
-#prazo-label{
-    margin-bottom: -10px;
+.select-label{
     font-size: 18px;
     font-weight: bold;
     margin-top: 10px;
+}
+
+#bottom-container-create-task-card{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+}
+#bottom-container-create-task-card div{
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+}
+
+.select-project{
+    width: 91%;
+    height: 80%;
+    padding: 10px 10px 10px 10px; 
+    border: 2px solid white; 
+    border-radius: 8px; 
+    font-size: 18px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: transparent !important;   
+    color: white; 
+}
+
+.select-project option{
+    background-color: black;
+    color: white;
+    border: none;
 }

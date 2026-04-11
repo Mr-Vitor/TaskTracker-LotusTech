@@ -42,7 +42,6 @@ export default function ListaProjeto() {
         setProjetos(userProjectList)
     }, [navigate]);
     
-    
     return(
         <>
         <Header active={"Project"}/>
@@ -51,7 +50,7 @@ export default function ListaProjeto() {
             <button className="add-project-button" onClick={() => navigate("/projects/create")}>Adicionar Projeto</button>
             <div className="project-list">
                 {projetos.length === 0 ? (
-                    <p>Nenhum projeto criado.</p>
+                    <p>Nenhum projeto criado</p>
                 ) : (
                     projetos.map((projeto) => (
                         <div key={projeto.id} className="project-card">

@@ -16,6 +16,7 @@ export default function Header({active}) {
                 <ul className='nav-list'>
                     <li><Link to="/" className={active=== "Dash"? 'nav-link active-nav-button': 'nav-link'}>Dashboard</Link></li>
                     <li><Link to="/projects" className={active=== "Project"? 'nav-link active-nav-button': 'nav-link'}>Projetos</Link></li>
+                    <li><Link to="/tasks" className={active=== "Task"? 'nav-link active-nav-button': 'nav-link'}>Tarefas</Link></li>
                     <li><a onClick={handleLogout} className='nav-link'>Logout</a></li>
                 </ul>
             </nav>
