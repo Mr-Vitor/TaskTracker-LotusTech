@@ -1,0 +1,87 @@
+.dash-content{
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: flex-start;
+    gap: 50px;
+
+}
+
+.dash-title{
+    color: #a103fc;
+    font-size: 40px;
+}
+
+.dash-metrics{
+    width: 95%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.metric-top-card {
+    border-radius: 30px;
+    background: linear-gradient(215deg, #171717,#1c1c1c);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 20%;
+    height: 20%;
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 20px 30px 20px;
+}
+.metric-subtitle{
+    font-size: 14px;
+    color: gray;
+    font-style: italic;
+    font-weight: bold;
+}
+.metric-title{
+    color: #a103fc;
+    font-size: 35px;
+}
+.metric-result{
+    color: white;
+    font-size: 28px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.big-metric-card{
+    width: 80%;
+    border-radius: 30px;
+    background: linear-gradient(215deg, #171717,#1c1c1c);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 70%;
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+}
+.deadline-card{
+    border-bottom: 2px solid #a103fc;
+    padding-bottom: 15px;
+    display: flex;
+}
+
+.task-title{
+    width: 60%;
+    color: white;
+    padding-left: 30px;
+}
+
+.task-deadline{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    width: 40%;
+    color: gray;
+    font-style: italic;
+}

@@ -1,5 +1,5 @@
 import { useNavigate, Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import './Login.css'
 
 export default function Login () {
@@ -7,6 +7,10 @@ export default function Login () {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+
+        useEffect(() => {
+            document.title = "Login";
+        }, []);
     
     function handleLogin(email, senha) {
         const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];

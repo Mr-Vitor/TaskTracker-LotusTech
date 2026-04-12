@@ -11,9 +11,9 @@ export default function ListaTarefaProjeto () {
     const [project, setProject] = useState(null);
     const navigate = useNavigate();
 
-    // useEffect(() =>{
-    //     document.title = projetos.find(p => p.id === tarefa.project_id)?.name || "";
-    // }, []);
+    useEffect(() =>{
+        document.title = project.name;
+    }, []);
 
     useEffect(() => {
 

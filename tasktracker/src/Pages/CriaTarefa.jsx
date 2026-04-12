@@ -16,6 +16,10 @@ export default function CriaTarefa () {
     const textareaRef = useRef(null);
 
     useEffect(() => {
+        document.title = "Criar tarefa";
+    }, []);
+
+    useEffect(() => {
         const storedProjects = JSON.parse(localStorage.getItem("projetos")) || [];
         setProjects(storedProjects);
 

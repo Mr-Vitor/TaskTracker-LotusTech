@@ -67,25 +67,44 @@
     width: 90%; 
     overflow: hidden;
     max-width: 300px;
+    font-family:'Times New Roman', Times, serif;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;     /* número de linhas desejadas */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .project-reference{
-    font-size: 22px;
+    font-size: 20px;
     color: gray;
-    font-weight: lighter;
     font-style: italic;
     overflow: hidden;
     max-width: 360px;
     margin-top: -10px;
-}
+    font-family:'Times New Roman', Times, serif}
 
 .task-priority{
     font-size: 18px;
     color: lightgray;
+    font-family:'Times New Roman', Times, serif
 }
 .task-status{
     font-size: 18px;
     color: lightgray;
+    background-color: transparent;
+    border: 2px solid gray;
+    border-radius: 10px;
+    width: 50%;
+    height: 35px;
+    padding: 5px;
+    appearance: none;
+    font-family:'Times New Roman', Times, serif
+}
+.task-status option{
+    background-color: gray;
+    color: white;
+    border: none;
 }
 
 .task-card .mid-row{
@@ -101,12 +120,19 @@
 .task-desc{
     font-size: 20px;
     color: white;
+    font-family:'Times New Roman', Times, serif;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;     /* número de linhas desejadas */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .task-due_date{
     font-size: 20px;
     color: gray;
     font-style: italic;
+    font-family:'Times New Roman', Times, serif
 }
 
 .bottom-row{
@@ -139,5 +165,57 @@
     border-radius: 30px;
     height: 40px;
     width: 130px;
+    font-size: 18px;
+}
+
+.task-filters{
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.filter-select{
+    width: 30%;
+    padding: 10px 10px 10px 10px; 
+    border: 3px solid #a103fc; 
+    border-radius: 8px; 
+    font-size: 18px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: transparent !important;   
+    color: white; 
+    appearance: none;
+}
+
+.filter-select option {
+    background-color: black;
+    color: white;
+    border: none;
+}
+
+.filter-date{
+    width: 30%;
+    padding: 10px 10px 10px 10px; 
+    border: 3px solid #a103fc; 
+    border-radius: 8px; 
+    font-size: 18px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: transparent !important;   
+    color: white; 
+}
+
+.filter-button{
+    padding: 10px;
+    background-color: #a103fc !important;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 30px;
+    height: 50px;
+    width: 15%;
     font-size: 18px;
 }

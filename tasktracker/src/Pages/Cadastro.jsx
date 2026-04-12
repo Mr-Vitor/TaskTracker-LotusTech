@@ -1,5 +1,5 @@
 import './Cadastro.css';
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useNavigate, Link } from "react-router-dom";
 
 export default function Cadastro () {
@@ -8,6 +8,10 @@ export default function Cadastro () {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmarsenha, setConfirmarSenha] = useState("");
+
+    useEffect(() => {
+            document.title = "Cadastro";
+        }, []);
 
     const handleSubmit = async (e) => {
         e.preventDefault()

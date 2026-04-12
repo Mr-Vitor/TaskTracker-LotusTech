@@ -61,7 +61,10 @@
     color: #a103fc;
     font-size: 35px;
     width: 70%;
-    flex-wrap: nowrap;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;     /* número de linhas desejadas */
+    -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
@@ -80,6 +83,10 @@
     font-size: 20px;
     color: white;
     font-style: italic;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;     /* número de linhas desejadas */
+    -webkit-box-orient: vertical;
     overflow: hidden;
 }
 

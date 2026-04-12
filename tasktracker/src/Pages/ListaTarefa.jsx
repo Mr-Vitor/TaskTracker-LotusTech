@@ -8,6 +8,11 @@ export default function ListaTarefa () {
     const [projetos, setProjetos] = useState([]);
     const navigate = useNavigate();
 
+    const [filterPriority, setFilterPriority] = useState("");
+    const [filterStatus, setFilterStatus] = useState("");
+    const [filterProject, setFilterProject] = useState("");
+    const [filterDeadline, setFilterDeadline] = useState("");
+
     useEffect(() =>{
         document.title = "Tarefas";
     }, []);
@@ -42,24 +47,120 @@ export default function ListaTarefa () {
     setTarefas(prev => prev.filter(t => t.id !== taskId));
 };
 
+    const tarefasFiltradas = tarefas.filter(tarefa => {
+
+        if (filterPriority && tarefa.priority !== filterPriority)
+            return false;
+
+        if (filterStatus && tarefa.status !== filterStatus)
+            return false;
+
+        if (filterProject && tarefa.project_id !== filterProject)
+            return false;
+
+        if (filterDeadline) {
+            if (!tarefa.due_date) return false;
+
+            const taskDate = new Date(tarefa.due_date).toISOString().split("T")[0];
+            if (taskDate > filterDeadline)
+                return false;
+        }
+
+        return true;
+    });
+
+    const handleStatusChange = (taskId, newStatus) => {
+    const task_list = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+    const updatedTasks = task_list.map(t => {
+        if (t.id === taskId) {
+            return {...t, status: newStatus, updated_at: new Date().toISOString() };
+        }
+        return t;
+    });
+
+    localStorage.setItem("tarefas", JSON.stringify(updatedTasks));
+
+    // Atualiza apenas as tarefas do usuário
+    setTarefas(prev =>
+        prev.map(t =>
+            t.id === taskId
+                ? { ...t, status: newStatus, updated_at: new Date().toISOString() }
+                : t
+                )
+            );
+    };
+
     return(
         <>
         <Header active={"Task"}/>
         <div className="task-page">
             <h1 className="task-title">Suas tarefas</h1>
+
+            <div className="task-filters">
+                <select value={filterPriority} onChange={(e) => setFilterPriority(e.target.value)} className="filter-select">
+                    <option value="">Todas as prioridade</option>
+                    <option value="low">Baixa</option>
+                    <option value="medium">Média</option>
+                    <option value="high">Alta</option>
+                </select>
+
+                <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="filter-select">
+                    <option value="">Todos os status</option>
+                    <option value="pending">Pendente</option>
+                    <option value="in_progress">Em andamento</option>
+                    <option value="done">Concluída</option>
+                </select>
+
+                <select value={filterProject} onChange={(e) => setFilterProject(e.target.value)} className="filter-select">
+                    <option value="">Todos os projetos</option>
+                    {projetos.map(proj => (
+                        <option key={proj.id} value={proj.id}>
+                            {proj.name}
+                        </option>
+                    ))}
+                </select>
+
+                <input
+                    type="date"
+                    value={filterDeadline}
+                    onChange={(e) => setFilterDeadline(e.target.value)}
+                    className="filter-date"
+                />
+
+                <button onClick={() => {
+                    setFilterPriority("");
+                    setFilterStatus("");
+                    setFilterProject("");
+                    setFilterDeadline("");
+                }} className="filter-button">
+                    Limpar Filtros
+                </button>
+
+            </div>
+
             <button className="add-task-button" onClick={() => navigate("/tasks/create")}>Criar Tarefa</button>
+
             <div className="task-list">
-                {tarefas.length === 0 ? (
+                {tarefasFiltradas.length === 0 ? (
                     <p>Nenhuma tarefa criada</p>
                 ) : (
-                    tarefas.map((tarefa) => (
+                    tarefasFiltradas.map((tarefa) => (
                         <div key={tarefa.id} className="task-card">
                             <div className="top-row">
                                 <h3 className="task-name">{tarefa.title}</h3>
                                 <h4 className="project-reference">Projeto: {projetos.find(p => p.id === tarefa.project_id)?.name || ""}
                                 </h4>
                                 <p className="task-priority">Prioridade: {tarefa.priority}</p>
-                                <p className="task-status">Status: {tarefa.status}</p>
+                                <select
+                                    className="task-status"
+                                    value={tarefa.status}
+                                    onChange={(e) => handleStatusChange(tarefa.id, e.target.value)}
+                                >
+                                    <option value="pending">Pendente</option>
+                                    <option value="in_progress">Em andamento</option>
+                                    <option value="done">Concluída</option>
+                                </select>
                             </div>
                             <div className="mid-row">
                                 <p className="task-desc">Descrição: {tarefa.description}</p>

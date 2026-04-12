@@ -1,6 +1,6 @@
 import Header from "../components/Header"
 import { useNavigate } from "react-router-dom";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 import "./CriaProjeto.css"
 
@@ -12,6 +12,10 @@ export default function CriaProjeto () {
     const [deadline, setDeadline] = useState("");
 
     const textareaRef = useRef(null);
+
+    useEffect(() => {
+            document.title = "Criar Projeto";
+        }, []);
 
     function handleTextarea (e){
         setDescription(e.target.value);
