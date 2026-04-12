@@ -1,6 +1,5 @@
-# TaskTracker-LotusTech
-## Bem vindo ao TaskTracker!
-### O organizador de atividades, tarefas e projetos desenvolvido para o processo de seleção da Lotus-Tech!
+# Bem vindo ao TaskTracker!
+## O organizador de atividades, tarefas e projetos desenvolvido para o processo de seleção da Lotus-Tech!
 O TaskTracker tem como objetivo facilitar a organização dos seus afazeres a partir da criação de projetos, aos quais você pode estipular uma data-prazo.
 Além disso, cada projeto é customizável com tarefas que você pode indexar no momento de criação destas
 O sistema também conta com um sistema de verificação de usuário, garantindo a privacidade dos seus projetos
