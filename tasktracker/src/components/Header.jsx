@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import './Header.css';
+import TaskTrackerLogo from '../assets/tasktracker_logo.png'
 
 export default function Header({active}) {
     const navigate = useNavigate();
@@ -11,7 +12,7 @@ export default function Header({active}) {
     return(
         <>
         <header className='header'>
-            <Link to="/"><img src="" alt="TaskTrack_logo" className='icon-tasktrack-esquerda'/></Link>
+            <Link to="/"><img src={TaskTrackerLogo} alt="TaskTracker_logo" className='icon-tasktracker-esquerda'/></Link>
             <nav>
                 <ul className='nav-list'>
                     <li><Link to="/" className={active=== "Dash"? 'nav-link active-nav-button': 'nav-link'}>Dashboard</Link></li>

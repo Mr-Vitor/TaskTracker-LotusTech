@@ -10,6 +10,10 @@
     height: 75px;
     border-bottom: solid 5px #a103fc;
 }
+.icon-tasktracker-esquerda{
+    padding: 20px;
+    width: 250px;
+}
 
 nav{
     flex-grow: 0.4;
